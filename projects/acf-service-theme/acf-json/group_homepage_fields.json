@@ -1,0 +1,74 @@
+{
+  "key": "group_past_homepage_fields",
+  "title": "Homepage Fields",
+  "fields": [
+    {
+      "key": "field_past_hero_title",
+      "label": "Hero Title",
+      "name": "hero_title",
+      "type": "text",
+      "instructions": "Main heading displayed in the homepage hero section.",
+      "required": 0,
+      "default_value": "",
+      "placeholder": "A better service experience starts here",
+      "maxlength": 90
+    },
+    {
+      "key": "field_past_hero_description",
+      "label": "Hero Description",
+      "name": "hero_description",
+      "type": "textarea",
+      "instructions": "Short supporting text below the main heading.",
+      "required": 0,
+      "default_value": "",
+      "rows": 3,
+      "new_lines": "br"
+    },
+    {
+      "key": "field_past_hero_button_text",
+      "label": "Hero Button Text",
+      "name": "hero_button_text",
+      "type": "text",
+      "required": 0,
+      "default_value": "Explore Services"
+    },
+    {
+      "key": "field_past_hero_button_url",
+      "label": "Hero Button URL",
+      "name": "hero_button_url",
+      "type": "url",
+      "required": 0,
+      "default_value": ""
+    },
+    {
+      "key": "field_past_hero_image",
+      "label": "Hero Image",
+      "name": "hero_image",
+      "type": "image",
+      "instructions": "Choose an image for the homepage hero section.",
+      "required": 0,
+      "return_format": "id",
+      "preview_size": "medium",
+      "library": "all"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "front_page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": true,
+  "description": "Fields used by the ACF Service Theme homepage template.",
+  "show_in_rest": 0,
+  "modified": 1765497600
+}
