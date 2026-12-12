@@ -91,8 +91,6 @@
 					null,
 					el( Button, {
 						variant: 'tertiary',
-						icon: 'arrow-up',
-						label: __( 'Move question up', 'custom-gutenberg-blocks' ),
 						disabled: index === 0,
 						onClick: function () {
 							var next = items.slice();
@@ -101,11 +99,9 @@
 							next[ index ] = previous;
 							set( { items: next } );
 						}
-					} ),
+					}, __( 'Move up', 'custom-gutenberg-blocks' ) ),
 					el( Button, {
 						variant: 'tertiary',
-						icon: 'arrow-down',
-						label: __( 'Move question down', 'custom-gutenberg-blocks' ),
 						disabled: index === items.length - 1,
 						onClick: function () {
 							var next = items.slice();
@@ -114,16 +110,14 @@
 							next[ index ] = following;
 							set( { items: next } );
 						}
-					} ),
+					}, __( 'Move down', 'custom-gutenberg-blocks' ) ),
 					el( Button, {
 						variant: 'tertiary',
 						isDestructive: true,
-						icon: 'trash',
-						label: __( 'Remove question', 'custom-gutenberg-blocks' ),
 						onClick: function () {
 							set( { items: items.filter( function ( unused, itemIndex ) { return itemIndex !== index; } ) } );
 						}
-					} )
+					}, __( 'Remove', 'custom-gutenberg-blocks' ) )
 				)
 			);
 		} );
