@@ -99,8 +99,12 @@ function medicare_handle_appointment_submission() {
 
 	if (
 		'' === $name ||
+		strlen( $name ) > 120 ||
 		! is_email( $email ) ||
+		strlen( $email ) > 190 ||
 		'' === $phone ||
+		strlen( $phone ) > 40 ||
+		! preg_match( '/^[0-9+().\\s-]{6,40}$/', $phone ) ||
 		! $valid_date ||
 		! $department ||
 		'department' !== get_post_type( $department ) ||
@@ -186,13 +190,15 @@ function medicare_add_appointment_details_box() {
 add_action( 'add_meta_boxes_appointment', 'medicare_add_appointment_details_box' );
 
 function medicare_render_appointment_details_box( $post ) {
+	$department_id = absint( get_post_meta( $post->ID, '_medicare_department_id', true ) );
+	$doctor_id     = absint( get_post_meta( $post->ID, '_medicare_doctor_id', true ) );
 	$fields = array(
 		__( 'Name', 'medicare-hospital' )       => get_post_meta( $post->ID, '_medicare_patient_name', true ),
 		__( 'Email', 'medicare-hospital' )      => get_post_meta( $post->ID, '_medicare_patient_email', true ),
 		__( 'Phone', 'medicare-hospital' )      => get_post_meta( $post->ID, '_medicare_patient_phone', true ),
 		__( 'Preferred date', 'medicare-hospital' ) => get_post_meta( $post->ID, '_medicare_appointment_date', true ),
-		__( 'Department', 'medicare-hospital' ) => get_the_title( absint( get_post_meta( $post->ID, '_medicare_department_id', true ) ) ),
-		__( 'Doctor', 'medicare-hospital' )     => get_the_title( absint( get_post_meta( $post->ID, '_medicare_doctor_id', true ) ) ),
+		__( 'Department', 'medicare-hospital' ) => $department_id ? get_the_title( $department_id ) : '',
+		__( 'Doctor', 'medicare-hospital' )     => $doctor_id ? get_the_title( $doctor_id ) : '',
 	);
 	echo '<table class="widefat striped"><tbody>';
 	foreach ( $fields as $label => $value ) {
