@@ -6,7 +6,8 @@
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: riyaarun-dev
- * License: GPL-2.0-or-later
+ * License: MIT
+ * License URI: https://opensource.org/license/mit/
  * Text Domain: woocommerce-delivery-message
  */
 
