@@ -55,23 +55,23 @@ function medicare_register_content_types() {
 			'singular_name' => __( 'Appointment Request', 'medicare-hospital' ),
 			'edit_item'     => __( 'Review Appointment Request', 'medicare-hospital' ),
 		),
-		'public'          => false,
-		'publicly_queryable' => false,
+		'public'              => false,
+		'publicly_queryable'  => false,
 		'exclude_from_search' => true,
-		'show_ui'         => true,
-		'show_in_menu'    => true,
-		'show_in_rest'    => false,
-		'menu_icon'       => 'dashicons-calendar-alt',
-		'supports'        => array( 'title' ),
-		'capability_type' => 'post',
-		'map_meta_cap'    => true,
+		'show_ui'             => true,
+		'show_in_menu'        => true,
+		'show_in_rest'        => false,
+		'menu_icon'           => 'dashicons-calendar-alt',
+		'supports'            => array( 'title' ),
+		'capability_type'     => 'post',
+		'map_meta_cap'        => true,
 	) );
 }
 add_action( 'init', 'medicare_register_content_types' );
 
 function medicare_handle_appointment_submission() {
 	if ( 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
-		wp_die( esc_html__( 'Invalid request method.', 'medicare-hospital' ), 405 );
+		wp_die( esc_html__( 'Invalid request method.', 'medicare-hospital' ), '', array( 'response' => 405 ) );
 	}
 
 	$nonce = isset( $_POST['medicare_appointment_nonce'] )
@@ -79,7 +79,7 @@ function medicare_handle_appointment_submission() {
 		: '';
 
 	if ( ! wp_verify_nonce( $nonce, 'medicare_appointment' ) ) {
-		wp_die( esc_html__( 'The form session expired. Please go back and try again.', 'medicare-hospital' ), 403 );
+		wp_die( esc_html__( 'The form session expired. Please go back and try again.', 'medicare-hospital' ), '', array( 'response' => 403 ) );
 	}
 
 	// Honeypot field: real visitors should leave this empty.
@@ -91,8 +91,8 @@ function medicare_handle_appointment_submission() {
 	$email      = isset( $_POST['patient_email'] ) ? sanitize_email( wp_unslash( $_POST['patient_email'] ) ) : '';
 	$phone      = isset( $_POST['patient_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['patient_phone'] ) ) : '';
 	$date       = isset( $_POST['appointment_date'] ) ? sanitize_text_field( wp_unslash( $_POST['appointment_date'] ) ) : '';
-	$department = isset( $_POST['department_id'] ) ? absint( $_POST['department_id'] ) : 0;
-	$doctor     = isset( $_POST['doctor_id'] ) ? absint( $_POST['doctor_id'] ) : 0;
+	$department = isset( $_POST['department_id'] ) ? absint( wp_unslash( $_POST['department_id'] ) ) : 0;
+	$doctor     = isset( $_POST['doctor_id'] ) ? absint( wp_unslash( $_POST['doctor_id'] ) ) : 0;
 
 	$date_object = DateTime::createFromFormat( 'Y-m-d', $date );
 	$valid_date  = $date_object && $date_object->format( 'Y-m-d' ) === $date && $date >= current_time( 'Y-m-d' );
@@ -157,7 +157,7 @@ function medicare_appointment_redirect( $status ) {
 }
 
 function medicare_appointment_admin_columns( $columns ) {
-	$columns['medicare_date'] = __( 'Requested Date', 'medicare-hospital' );
+	$columns['medicare_date']  = __( 'Requested Date', 'medicare-hospital' );
 	$columns['medicare_email'] = __( 'Email', 'medicare-hospital' );
 	return $columns;
 }
@@ -172,3 +172,32 @@ function medicare_appointment_admin_column_content( $column, $post_id ) {
 	}
 }
 add_action( 'manage_appointment_posts_custom_column', 'medicare_appointment_admin_column_content', 10, 2 );
+
+function medicare_add_appointment_details_box() {
+	add_meta_box(
+		'medicare-appointment-details',
+		__( 'Request Details', 'medicare-hospital' ),
+		'medicare_render_appointment_details_box',
+		'appointment',
+		'normal',
+		'high'
+	);
+}
+add_action( 'add_meta_boxes_appointment', 'medicare_add_appointment_details_box' );
+
+function medicare_render_appointment_details_box( $post ) {
+	$fields = array(
+		__( 'Name', 'medicare-hospital' )       => get_post_meta( $post->ID, '_medicare_patient_name', true ),
+		__( 'Email', 'medicare-hospital' )      => get_post_meta( $post->ID, '_medicare_patient_email', true ),
+		__( 'Phone', 'medicare-hospital' )      => get_post_meta( $post->ID, '_medicare_patient_phone', true ),
+		__( 'Preferred date', 'medicare-hospital' ) => get_post_meta( $post->ID, '_medicare_appointment_date', true ),
+		__( 'Department', 'medicare-hospital' ) => get_the_title( absint( get_post_meta( $post->ID, '_medicare_department_id', true ) ) ),
+		__( 'Doctor', 'medicare-hospital' )     => get_the_title( absint( get_post_meta( $post->ID, '_medicare_doctor_id', true ) ) ),
+	);
+	echo '<table class="widefat striped"><tbody>';
+	foreach ( $fields as $label => $value ) {
+		echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . esc_html( $value ? $value : '—' ) . '</td></tr>';
+	}
+	echo '</tbody></table>';
+	echo '<p>' . esc_html__( 'Personal contact details: restrict dashboard access and apply a retention policy before using this workflow outside a local demo.', 'medicare-hospital' ) . '</p>';
+}
