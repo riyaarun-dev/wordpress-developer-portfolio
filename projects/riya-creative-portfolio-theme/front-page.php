@@ -8,12 +8,13 @@ get_header();
 $eyebrow = get_theme_mod( 'hero_eyebrow', 'WORDPRESS DEVELOPER · OPEN TO REMOTE CONVERSATIONS' );
 $intro = get_theme_mod( 'hero_intro', 'I build thoughtful WordPress experiences — from custom themes and Gutenberg blocks to plugins and WooCommerce extensions.' );
 $about = get_theme_mod( 'about_intro', 'WordPress Developer with 5+ years of experience creating and maintaining websites, custom themes, plugins, and content-driven experiences for agency and business needs.' );
+$resume = get_theme_mod( 'resume_url', '' );
 $projects = new WP_Query( array( 'post_type' => 'portfolio_project', 'post_status' => 'publish', 'posts_per_page' => 4, 'meta_key' => 'project_featured', 'meta_value' => '1', 'no_found_rows' => true ) );
 ?>
 <main id="main-content">
 <section class="hero-section"><div class="hero-grid-bg" aria-hidden="true"></div><div class="hero-inner">
 	<div class="hero-copy" data-reveal><p class="eyebrow"><span class="eyebrow-dot"></span><?php echo esc_html( $eyebrow ); ?></p><h1>Building for the <span class="headline-highlight">open web.</span><span class="headline-spark" aria-hidden="true">✳</span></h1><p class="hero-intro"><?php echo esc_html( $intro ); ?></p>
-		<div class="hero-actions"><a class="button button--dark" href="<?php echo esc_url( get_post_type_archive_link( 'portfolio_project' ) ); ?>"><?php esc_html_e( 'Explore my work', 'riya-creative' ); ?> ↗</a><a class="text-button" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'More about me', 'riya-creative' ); ?> →</a></div>
+		<div class="hero-actions"><a class="button button--dark" href="<?php echo esc_url( get_post_type_archive_link( 'portfolio_project' ) ); ?>"><?php esc_html_e( 'Explore my work', 'riya-creative' ); ?> ↗</a><a class="text-button" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'More about me', 'riya-creative' ); ?> →</a><?php if ( $resume ) : ?><a class="text-button" href="<?php echo esc_url( $resume ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Download resume', 'riya-creative' ); ?> ↓</a><?php endif; ?></div>
 		<div class="hero-note"><span class="hero-note__asterisk">✳</span><span><?php esc_html_e( 'Thoughtful code. Useful experiences. Human-first websites.', 'riya-creative' ); ?></span></div>
 	</div>
 	<div class="hero-visual" data-reveal data-reveal-delay="120"><div class="hero-orbit hero-orbit--one"></div><div class="hero-orbit hero-orbit--two"></div><div class="hero-sticker hero-sticker--top"><span>WP</span><small><?php esc_html_e( 'POWERED BY', 'riya-creative' ); ?></small></div>
