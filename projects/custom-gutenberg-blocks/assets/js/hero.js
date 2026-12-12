@@ -116,7 +116,7 @@
 		var a = props.attributes;
 		var set = props.setAttributes;
 		var blockProps = useBlockProps( {
-			className: 'portfolio-hero portfolio-hero--' + a.layout,
+			className: 'portfolio-hero portfolio-hero--' + a.layout + ( a.imageUrl ? ' portfolio-hero--has-image' : ' portfolio-hero--no-image' ),
 			style: getStyle( a )
 		} );
 
@@ -220,7 +220,7 @@
 	function HeroSave( props ) {
 		var a = props.attributes;
 		var blockProps = useBlockProps.save( {
-			className: 'portfolio-hero portfolio-hero--' + a.layout,
+			className: 'portfolio-hero portfolio-hero--' + a.layout + ( a.imageUrl ? ' portfolio-hero--has-image' : ' portfolio-hero--no-image' ),
 			style: getStyle( a )
 		} );
 
