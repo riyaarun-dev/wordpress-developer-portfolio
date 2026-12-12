@@ -14,7 +14,7 @@
 	var RangeControl = wp.components.RangeControl;
 	var __ = wp.i18n.__;
 
-	registerBlockType( 'portfolio/hero', {
+	registerBlockType( 'riyaarun/hero', {
 		title: __( 'Portfolio Hero', 'custom-gutenberg-blocks' ),
 		description: __( 'A configurable hero section with a call-to-action.', 'custom-gutenberg-blocks' ),
 		icon: 'cover-image',
@@ -117,7 +117,7 @@
 		}
 	} );
 
-	registerBlockType( 'portfolio/testimonial', {
+	registerBlockType( 'riyaarun/testimonial', {
 		title: __( 'Portfolio Testimonial', 'custom-gutenberg-blocks' ),
 		description: __( 'A testimonial card with an editable quote and author details.', 'custom-gutenberg-blocks' ),
 		icon: 'format-quote',
@@ -196,7 +196,7 @@
 		}
 	} );
 
-	registerBlockType( 'portfolio/faq', {
+	registerBlockType( 'riyaarun/faq', {
 		title: __( 'Portfolio FAQ', 'custom-gutenberg-blocks' ),
 		description: __( 'An FAQ item using native details and summary elements.', 'custom-gutenberg-blocks' ),
 		icon: 'editor-help',
