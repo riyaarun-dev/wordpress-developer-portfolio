@@ -8,7 +8,7 @@
   "description": "A polished testimonial card with author details, optional avatar, rating, and visual styles.",
   "textdomain": "custom-gutenberg-blocks",
   "editorScript": [
-    "pgb-blocks-editor"
+    "pgb-testimonial-editor"
   ],
   "style": [
     "pgb-blocks-style"
