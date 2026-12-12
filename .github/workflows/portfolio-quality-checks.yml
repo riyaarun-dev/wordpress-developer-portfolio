@@ -7,7 +7,7 @@ on:
 
 jobs:
   syntax:
-    name: PHP, JavaScript, and JSON syntax
+    name: PHP, JavaScript, and block metadata checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -28,7 +28,14 @@ jobs:
           done < <(find projects -type f -name '*.php' -print0)
 
       - name: Check Gutenberg JavaScript syntax
-        run: node --check projects/custom-gutenberg-blocks/assets/js/blocks.js
+        run: |
+          node --check projects/custom-gutenberg-blocks/assets/js/hero.js
+          node --check projects/custom-gutenberg-blocks/assets/js/testimonial.js
+          node --check projects/custom-gutenberg-blocks/assets/js/faq.js
 
-      - name: Validate ACF JSON
-        run: python -m json.tool projects/acf-service-theme/acf-json/group_homepage_fields.json > /dev/null
+      - name: Validate all block metadata
+        run: |
+          python -m json.tool projects/custom-gutenberg-blocks/blocks/hero/block.json > /dev/null
+          python -m json.tool projects/custom-gutenberg-blocks/blocks/testimonial/block.json > /dev/null
+          python -m json.tool projects/custom-gutenberg-blocks/blocks/faq/block.json > /dev/null
+          python -m json.tool projects/acf-service-theme/acf-json/group_homepage_fields.json > /dev/null
