@@ -1,0 +1,7 @@
+.portfolio-hero { box-sizing: border-box; padding: clamp(1.5rem, 4vw, 3rem); border-radius: .75rem; }
+.portfolio-hero__heading { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+.portfolio-hero__description { font-size: 1.05rem; line-height: 1.6; }
+.portfolio-testimonial,
+.portfolio-faq-editor { padding: 1.25rem; border: 1px dashed #94a3b8; border-radius: .75rem; }
+.portfolio-testimonial__quote { margin-block: .5rem 1rem; }
+.portfolio-faq__question { margin-top: 0; }
