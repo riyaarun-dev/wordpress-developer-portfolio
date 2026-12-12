@@ -123,6 +123,9 @@
 .portfolio-hero--split .portfolio-hero__inner {
 	grid-template-columns: minmax(0, 1.05fr) minmax(260px, .95fr);
 }
+.portfolio-hero--split.portfolio-hero--no-image .portfolio-hero__inner {
+	grid-template-columns: minmax(0, 1fr);
+}
 .portfolio-hero--split .portfolio-hero__content {
 	margin-inline: 0;
 }
