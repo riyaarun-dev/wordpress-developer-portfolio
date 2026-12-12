@@ -6,7 +6,8 @@ A lightweight WordPress theme for a service-business website. It demonstrates a 
 
 - Theme support for title tag, featured images, custom logo, HTML5, and wide alignment.
 - Primary navigation menu location.
-- Dedicated front-page template.
+- Dedicated front-page template with ACF hero fields and support for the homepage's regular block-editor content.
+- Separate page, single-post, archive, index, and 404 templates.
 - ACF-powered hero title, description, button label, button URL, and image.
 - ACF JSON save/load location for version-controlled field groups.
 - Escaped text and URL output.
@@ -34,7 +35,11 @@ The theme uses the `acf/settings/save_json` and `acf/settings/load_json` filters
 ## Code map
 
 - `functions.php` — theme setup, navigation, assets, and ACF JSON paths.
-- `front-page.php` — homepage template and ACF field output.
+- `front-page.php` — homepage template, ACF field output, and regular page content.
+- `page.php` — standard page template.
+- `single.php` — single post template with post navigation and comments.
+- `archive.php` — category, tag, and date archive template.
+- `404.php` — not-found template with search form.
 - `header.php` / `footer.php` — shared document layout.
 - `index.php` — posts listing fallback.
 - `acf-json/group_homepage_fields.json` — ACF field group.
