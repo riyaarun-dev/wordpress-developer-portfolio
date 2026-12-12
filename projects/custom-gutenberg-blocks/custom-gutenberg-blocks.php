@@ -6,7 +6,8 @@
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: riyaarun-dev
- * License: GPL-2.0-or-later
+ * License: MIT
+ * License URI: https://opensource.org/license/mit/
  * Text Domain: custom-gutenberg-blocks
  */
 
@@ -61,7 +62,7 @@ function pgb_register_blocks() {
 	);
 
 	register_block_type(
-		'portfolio/hero',
+		'riyaarun/hero',
 		array_merge(
 			$shared_args,
 			array(
@@ -79,7 +80,7 @@ function pgb_register_blocks() {
 	);
 
 	register_block_type(
-		'portfolio/testimonial',
+		'riyaarun/testimonial',
 		array_merge(
 			$shared_args,
 			array(
@@ -94,7 +95,7 @@ function pgb_register_blocks() {
 	);
 
 	register_block_type(
-		'portfolio/faq',
+		'riyaarun/faq',
 		array_merge(
 			$shared_args,
 			array(
