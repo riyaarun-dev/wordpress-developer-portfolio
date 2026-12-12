@@ -1,0 +1,122 @@
+{
+  "apiVersion": 3,
+  "name": "riyaarun/hero",
+  "version": "2.0.0",
+  "title": "Portfolio Hero",
+  "category": "design",
+  "icon": "cover-image",
+  "description": "A responsive, conversion-focused hero section with editable content, CTAs, imagery, and design controls.",
+  "textdomain": "custom-gutenberg-blocks",
+  "editorScript": [
+    "pgb-hero-editor"
+  ],
+  "style": [
+    "pgb-blocks-style"
+  ],
+  "editorStyle": [
+    "pgb-blocks-editor-style"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "heading": {
+      "type": "string",
+      "default": "Build something remarkable."
+    },
+    "description": {
+      "type": "string",
+      "default": "Introduce your service, product, or important page."
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Get started"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "#contact"
+    },
+    "secondaryButtonText": {
+      "type": "string",
+      "default": ""
+    },
+    "secondaryButtonUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "alignment": {
+      "type": "string",
+      "default": "center"
+    },
+    "layout": {
+      "type": "string",
+      "default": "centered"
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": "#172554"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#f6c453"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "imageId": {
+      "type": "number"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "headingSize": {
+      "type": "number",
+      "default": 56
+    },
+    "verticalPadding": {
+      "type": "number",
+      "default": 72
+    },
+    "borderRadius": {
+      "type": "number",
+      "default": 20
+    },
+    "contentWidth": {
+      "type": "number",
+      "default": 620
+    }
+  },
+  "example": {
+    "attributes": {
+      "eyebrow": "WORDPRESS DEVELOPMENT",
+      "heading": "Build a better digital experience.",
+      "description": "A flexible hero section designed to help your message stand out.",
+      "buttonText": "Explore services",
+      "buttonUrl": "#services",
+      "layout": "split",
+      "backgroundColor": "#172554",
+      "textColor": "#ffffff"
+    }
+  }
+}

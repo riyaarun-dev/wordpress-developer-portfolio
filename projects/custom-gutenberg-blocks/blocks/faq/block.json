@@ -1,0 +1,101 @@
+{
+  "apiVersion": 3,
+  "name": "riyaarun/faq",
+  "version": "2.0.0",
+  "title": "Portfolio FAQ",
+  "category": "widgets",
+  "icon": "editor-help",
+  "description": "An editable FAQ accordion with repeatable items, accessible native disclosure controls, and styling options.",
+  "textdomain": "custom-gutenberg-blocks",
+  "editorScript": [
+    "pgb-faq-editor"
+  ],
+  "style": [
+    "pgb-blocks-style"
+  ],
+  "editorStyle": [
+    "pgb-blocks-editor-style"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide"
+    ],
+    "anchor": true,
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "attributes": {
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "question": "How does this work?",
+          "answer": "Add a clear answer to this frequently asked question."
+        }
+      ]
+    },
+    "openFirstByDefault": {
+      "type": "boolean",
+      "default": false
+    },
+    "allowMultipleOpen": {
+      "type": "boolean",
+      "default": true
+    },
+    "iconStyle": {
+      "type": "string",
+      "default": "plus"
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "questionColor": {
+      "type": "string",
+      "default": "#172033"
+    },
+    "answerColor": {
+      "type": "string",
+      "default": "#64748b"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#2457c5"
+    },
+    "borderColor": {
+      "type": "string",
+      "default": "#e2e8f0"
+    },
+    "borderRadius": {
+      "type": "number",
+      "default": 14
+    },
+    "itemSpacing": {
+      "type": "number",
+      "default": 12
+    },
+    "groupId": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "example": {
+    "attributes": {
+      "items": [
+        {
+          "question": "Can I customize the design?",
+          "answer": "Yes. Update the content, colors, spacing, and accordion behavior from the block settings."
+        },
+        {
+          "question": "Does it work on mobile?",
+          "answer": "The layout adapts to smaller screens and uses native disclosure elements."
+        }
+      ]
+    }
+  }
+}

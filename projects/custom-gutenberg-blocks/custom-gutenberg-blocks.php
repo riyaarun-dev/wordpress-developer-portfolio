@@ -1,111 +1,77 @@
 <?php
 /**
  * Plugin Name: Portfolio Gutenberg Blocks
- * Description: Three reusable Gutenberg blocks demonstrating custom WordPress Block Editor development.
- * Version: 1.0.0
+ * Description: Three polished, configurable Gutenberg blocks for agency-style websites.
+ * Version: 2.0.0
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: riyaarun-dev
  * License: MIT
  * License URI: https://opensource.org/license/mit/
  * Text Domain: custom-gutenberg-blocks
+ *
+ * @package PortfolioGutenbergBlocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PGB_VERSION', '1.0.0' );
-define( 'PGB_URL', plugin_dir_url( __FILE__ ) );
+define( 'PGB_VERSION', '2.0.0' );
 define( 'PGB_PATH', plugin_dir_path( __FILE__ ) );
+define( 'PGB_URL', plugin_dir_url( __FILE__ ) );
 
 /**
- * Register editor assets and custom block types.
+ * Register shared styles and individual editor scripts.
  *
  * @return void
  */
 function pgb_register_blocks() {
-	$script_file = PGB_PATH . 'assets/js/blocks.js';
-	$style_file  = PGB_PATH . 'assets/css/blocks.css';
-	$editor_file = PGB_PATH . 'assets/css/editor.css';
-
-	wp_register_script(
-		'pgb-blocks-editor',
-		PGB_URL . 'assets/js/blocks.js',
-		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ),
-		file_exists( $script_file ) ? (string) filemtime( $script_file ) : PGB_VERSION,
-		true
+	$scripts = array(
+		'pgb-hero-editor'        => 'assets/js/hero.js',
+		'pgb-testimonial-editor' => 'assets/js/testimonial.js',
+		'pgb-faq-editor'         => 'assets/js/faq.js',
 	);
+
+	foreach ( $scripts as $handle => $relative_path ) {
+		$path = PGB_PATH . $relative_path;
+
+		wp_register_script(
+			$handle,
+			PGB_URL . $relative_path,
+			array(
+				'wp-blocks',
+				'wp-element',
+				'wp-block-editor',
+				'wp-components',
+				'wp-i18n',
+			),
+			file_exists( $path ) ? (string) filemtime( $path ) : PGB_VERSION,
+			true
+		);
+
+		wp_set_script_translations( $handle, 'custom-gutenberg-blocks' );
+	}
+
+	$style_path  = PGB_PATH . 'assets/css/blocks.css';
+	$editor_path = PGB_PATH . 'assets/css/editor.css';
 
 	wp_register_style(
 		'pgb-blocks-style',
 		PGB_URL . 'assets/css/blocks.css',
 		array(),
-		file_exists( $style_file ) ? (string) filemtime( $style_file ) : PGB_VERSION
+		file_exists( $style_path ) ? (string) filemtime( $style_path ) : PGB_VERSION
 	);
 
 	wp_register_style(
 		'pgb-blocks-editor-style',
 		PGB_URL . 'assets/css/editor.css',
 		array( 'wp-edit-blocks' ),
-		file_exists( $editor_file ) ? (string) filemtime( $editor_file ) : PGB_VERSION
+		file_exists( $editor_path ) ? (string) filemtime( $editor_path ) : PGB_VERSION
 	);
 
-	$shared_args = array(
-		'editor_script' => 'pgb-blocks-editor',
-		'style'         => 'pgb-blocks-style',
-		'editor_style'  => 'pgb-blocks-editor-style',
-		'supports'      => array(
-			'html'  => false,
-			'align' => array( 'wide', 'full' ),
-		),
-	);
-
-	register_block_type(
-		'riyaarun/hero',
-		array_merge(
-			$shared_args,
-			array(
-				'attributes' => array(
-					'heading'         => array( 'type' => 'string', 'default' => 'Build something remarkable.' ),
-					'description'     => array( 'type' => 'string', 'default' => 'Introduce your service, product, or important page.' ),
-					'buttonText'      => array( 'type' => 'string', 'default' => 'Get started' ),
-					'buttonUrl'       => array( 'type' => 'string', 'default' => '#contact' ),
-					'alignment'       => array( 'type' => 'string', 'default' => 'center' ),
-					'backgroundColor' => array( 'type' => 'string', 'default' => '#172554' ),
-					'textColor'       => array( 'type' => 'string', 'default' => '#ffffff' ),
-				),
-			)
-		)
-	);
-
-	register_block_type(
-		'riyaarun/testimonial',
-		array_merge(
-			$shared_args,
-			array(
-				'attributes' => array(
-					'quote'  => array( 'type' => 'string', 'default' => 'The team made a real difference to our project.' ),
-					'author' => array( 'type' => 'string', 'default' => 'Alex Morgan' ),
-					'role'   => array( 'type' => 'string', 'default' => 'Customer' ),
-					'rating' => array( 'type' => 'number', 'default' => 5 ),
-				),
-			)
-		)
-	);
-
-	register_block_type(
-		'riyaarun/faq',
-		array_merge(
-			$shared_args,
-			array(
-				'attributes' => array(
-					'question'      => array( 'type' => 'string', 'default' => 'How does this work?' ),
-					'answer'        => array( 'type' => 'string', 'default' => 'Add a clear answer to this frequently asked question.' ),
-					'openByDefault' => array( 'type' => 'boolean', 'default' => false ),
-				),
-			)
-		)
-	);
+	register_block_type( PGB_PATH . 'blocks/hero' );
+	register_block_type( PGB_PATH . 'blocks/testimonial' );
+	register_block_type( PGB_PATH . 'blocks/faq' );
 }
 add_action( 'init', 'pgb_register_blocks' );

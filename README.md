@@ -2,42 +2,42 @@
 
 Self-initiated WordPress demonstration projects by **Riya Arun**. This repository demonstrates custom Gutenberg block development, a custom theme integrated with Advanced Custom Fields (ACF), and a WooCommerce extension.
 
-> **Project transparency:** These are personal portfolio demonstrations, not paid client projects or work attributed to a previous employer. The code should be installed and tested locally before being described as production-ready.
+> **Project transparency:** These are personal portfolio demonstrations, not paid client projects or work attributed to a previous employer. Features should only be described as tested after they have been verified in LocalWP.
 
 ## Featured projects
 
 | Project | What it demonstrates | Technologies |
 |---|---|---|
-| [Custom Gutenberg Blocks](projects/custom-gutenberg-blocks/) | Reusable Hero, Testimonial, and FAQ blocks with editable attributes and inspector controls | WordPress, PHP, Gutenberg, JavaScript |
-| [ACF Service Theme](projects/acf-service-theme/) | A custom service-business theme, ACF-powered homepage fields, theme templates, and responsive styling | WordPress, PHP, ACF, CSS |
-| [WooCommerce Delivery Message](projects/woocommerce-delivery-message/) | A WooCommerce settings page, product-page hook, sanitization, escaping, and conditional asset loading | WordPress, PHP, WooCommerce |
+| [Custom Gutenberg Blocks](projects/custom-gutenberg-blocks/) | Three configurable blocks: responsive Hero, Testimonial, and repeatable FAQ accordion. Uses block metadata, editor controls, Media Library integration, and responsive styles. | WordPress, PHP, Gutenberg, React-based editor APIs, JavaScript, CSS |
+| [ACF Service Theme](projects/acf-service-theme/) | Custom service-business theme, ACF-powered homepage fields, ACF JSON synchronization, and page/post/archive templates. | WordPress, PHP, ACF, CSS |
+| [WooCommerce Delivery Message](projects/woocommerce-delivery-message/) | WooCommerce settings screen, product-page hook, sanitization, escaping, and conditional stylesheet loading. | WordPress, PHP, WooCommerce |
 
 ## Install and test with LocalWP
 
-See **[LOCALWP-TESTING.md](LOCALWP-TESTING.md)** for step-by-step instructions.
+See **[LOCALWP-TESTING.md](LOCALWP-TESTING.md)** for step-by-step setup and manual QA checklists.
 
-The repository contains three project folders under `projects/`. When installing locally, copy each project folder into the matching WordPress directory:
+The three projects are located under `projects/`:
 
 - `projects/custom-gutenberg-blocks/` → `wp-content/plugins/custom-gutenberg-blocks/`
 - `projects/woocommerce-delivery-message/` → `wp-content/plugins/woocommerce-delivery-message/`
 - `projects/acf-service-theme/` → `wp-content/themes/acf-service-theme/`
 
 Required plugins:
-- Advanced Custom Fields (free) for the theme's editable homepage fields.
+- Advanced Custom Fields (free) for editable homepage fields in the theme.
 - WooCommerce for the delivery-message extension.
 
 ## Engineering focus
 
-- WordPress hooks, filters, and core APIs
-- Custom Gutenberg blocks and editor controls
+- WordPress core APIs, hooks, and filters
+- Custom Gutenberg blocks and block metadata
 - Custom theme templates and ACF JSON synchronization
 - WooCommerce extension points and Settings API
 - PHP, JavaScript, HTML, CSS, and responsive design
-- Git and GitHub
+- Git, GitHub, and automated syntax checks
 
 ## Automated checks
 
-GitHub Actions runs basic PHP syntax, JavaScript syntax, and ACF JSON validation checks on pushes and pull requests. Passing these checks does not replace functional testing inside WordPress.
+GitHub Actions checks PHP syntax, JavaScript syntax for all custom blocks, and JSON validity for block metadata and ACF field groups. Passing these checks does not replace functional testing inside WordPress.
 
 ## Contact
 
