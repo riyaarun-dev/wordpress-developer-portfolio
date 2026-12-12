@@ -110,7 +110,7 @@
 					{ title: __( 'Author and review', 'custom-gutenberg-blocks' ), initialOpen: true },
 					el( TextControl, { label: __( 'Author name', 'custom-gutenberg-blocks' ), value: a.author, onChange: function ( value ) { set( { author: value } ); } } ),
 					el( TextControl, { label: __( 'Role or job title', 'custom-gutenberg-blocks' ), value: a.role, onChange: function ( value ) { set( { role: value } ); } } ),
-					el( TextControl, { label: __( 'Company', 'custom-gutenberg-blocks' ), value: a.company, onChange: function ( value ) { set( { company: value } ); } ),
+					el( TextControl, { label: __( 'Company', 'custom-gutenberg-blocks' ), value: a.company, onChange: function ( value ) { set( { company: value } ); } } ),
 					el( RangeControl, { label: __( 'Rating', 'custom-gutenberg-blocks' ), value: a.rating, min: 1, max: 5, onChange: function ( value ) { set( { rating: value } ); } } ),
 					el( ToggleControl, { label: __( 'Show rating', 'custom-gutenberg-blocks' ), checked: a.showRating, onChange: function ( value ) { set( { showRating: value } ); } } ),
 					avatarField( a, set )
