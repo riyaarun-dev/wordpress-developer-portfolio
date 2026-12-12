@@ -8,7 +8,7 @@
   "description": "A responsive, conversion-focused hero section with editable content, CTAs, imagery, and design controls.",
   "textdomain": "custom-gutenberg-blocks",
   "editorScript": [
-    "pgb-blocks-editor"
+    "pgb-hero-editor"
   ],
   "style": [
     "pgb-blocks-style"
