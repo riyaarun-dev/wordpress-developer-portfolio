@@ -8,7 +8,7 @@
   "description": "An editable FAQ accordion with repeatable items, accessible native disclosure controls, and styling options.",
   "textdomain": "custom-gutenberg-blocks",
   "editorScript": [
-    "pgb-blocks-editor"
+    "pgb-faq-editor"
   ],
   "style": [
     "pgb-blocks-style"
