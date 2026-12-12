@@ -39,5 +39,4 @@ jobs:
         run: node --check projects/riya-creative-portfolio-theme/assets/js/main.js
 
       - name: Validate theme.json
-        run: php -r '$json = json_decode(file_get_contents("projects/riya-creative-portfolio-theme/theme.json"), true); if (json_last_error() !== JSON_ERROR_NONE) { fwrite(STDERR, json_last_error_msg()); exit(1); } echo "theme.json is valid JSON
-";'
+        run: php -r '$json = json_decode(file_get_contents("projects/riya-creative-portfolio-theme/theme.json"), true); if (json_last_error() !== JSON_ERROR_NONE) { fwrite(STDERR, json_last_error_msg()); exit(1); } echo "theme.json is valid JSON";'
