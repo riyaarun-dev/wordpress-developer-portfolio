@@ -1,0 +1,103 @@
+{
+  "apiVersion": 3,
+  "name": "riyaarun/testimonial",
+  "version": "2.0.0",
+  "title": "Portfolio Testimonial",
+  "category": "widgets",
+  "icon": "format-quote",
+  "description": "A polished testimonial card with author details, optional avatar, rating, and visual styles.",
+  "textdomain": "custom-gutenberg-blocks",
+  "editorScript": [
+    "pgb-blocks-editor"
+  ],
+  "style": [
+    "pgb-blocks-style"
+  ],
+  "editorStyle": [
+    "pgb-blocks-editor-style"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide"
+    ],
+    "anchor": true,
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "attributes": {
+    "quote": {
+      "type": "string",
+      "default": "The team made a real difference to our project."
+    },
+    "author": {
+      "type": "string",
+      "default": "Alex Morgan"
+    },
+    "role": {
+      "type": "string",
+      "default": "Customer"
+    },
+    "rating": {
+      "type": "number",
+      "default": 5
+    },
+    "company": {
+      "type": "string",
+      "default": ""
+    },
+    "avatarUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "avatarId": {
+      "type": "number"
+    },
+    "avatarAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "layout": {
+      "type": "string",
+      "default": "card"
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#172033"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#d97706"
+    },
+    "showRating": {
+      "type": "boolean",
+      "default": true
+    },
+    "borderRadius": {
+      "type": "number",
+      "default": 18
+    },
+    "quoteSize": {
+      "type": "number",
+      "default": 20
+    }
+  },
+  "example": {
+    "attributes": {
+      "quote": "The process was clear, collaborative, and delivered exactly what our team needed.",
+      "author": "Alex Morgan",
+      "role": "Marketing Director",
+      "company": "Northstar Studio",
+      "rating": 5,
+      "layout": "card"
+    }
+  }
+}
