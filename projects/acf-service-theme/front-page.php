@@ -61,5 +61,17 @@ if ( empty( $hero_description ) ) {
 	<h2><?php esc_html_e( 'A clear, simple way to work together', 'portfolio-acf-service-theme' ); ?></h2>
 	<p><?php esc_html_e( 'Introduce your services, explain your process, and help visitors take the next step.', 'portfolio-acf-service-theme' ); ?></p>
 </section>
+
+<?php if ( have_posts() ) : ?>
+	<?php while ( have_posts() ) : ?>
+		<?php the_post(); ?>
+		<?php if ( trim( get_the_content() ) ) : ?>
+			<section class="homepage-content site-container">
+				<?php the_content(); ?>
+			</section>
+		<?php endif; ?>
+	<?php endwhile; ?>
+<?php endif; ?>
+
 <?php
 get_footer();
