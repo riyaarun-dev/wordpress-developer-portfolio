@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.4/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "layout": { "contentSize": "760px", "wideSize": "1200px" },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "ink", "name": "Ink", "color": "#202124" },
+        { "slug": "paper", "name": "Paper", "color": "#fffdf9" },
+        { "slug": "coral", "name": "Coral", "color": "#ff715b" },
+        { "slug": "violet", "name": "Violet", "color": "#7868e6" },
+        { "slug": "blue", "name": "Electric blue", "color": "#4e7cf4" },
+        { "slug": "lime", "name": "Lime", "color": "#d7f36b" },
+        { "slug": "muted", "name": "Muted", "color": "#77777e" }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        { "fontFamily": "Arial, Helvetica, sans-serif", "slug": "sans", "name": "Modern Sans" },
+        { "fontFamily": "Georgia, 'Times New Roman', serif", "slug": "serif", "name": "Editorial Serif" }
+      ],
+      "fontSizes": [
+        { "slug": "small", "size": "0.875rem", "name": "Small" },
+        { "slug": "medium", "size": "1.125rem", "name": "Medium" },
+        { "slug": "large", "size": "2rem", "name": "Large" },
+        { "slug": "x-large", "size": "clamp(2.5rem, 6vw, 5rem)", "name": "Extra Large" }
+      ]
+    },
+    "spacing": {
+      "units": [ "px", "em", "rem", "%", "vw" ],
+      "spacingSizes": [
+        { "slug": "20", "size": "0.5rem", "name": "XS" },
+        { "slug": "30", "size": "1rem", "name": "S" },
+        { "slug": "40", "size": "1.5rem", "name": "M" },
+        { "slug": "50", "size": "2.5rem", "name": "L" },
+        { "slug": "60", "size": "4rem", "name": "XL" }
+      ]
+    }
+  },
+  "styles": {
+    "color": { "background": "#fffdf9", "text": "#202124" },
+    "typography": { "fontFamily": "Arial, Helvetica, sans-serif", "lineHeight": "1.65" },
+    "elements": {
+      "heading": { "typography": { "fontFamily": "Georgia, 'Times New Roman', serif", "fontWeight": "600", "lineHeight": "1.1" } },
+      "link": { "color": { "text": "#202124" } }
+    }
+  }
+}

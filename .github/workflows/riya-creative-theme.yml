@@ -1,0 +1,42 @@
+name: Riya Creative Theme Checks
+
+on:
+  push:
+    branches:
+      - feat/riya-creative-portfolio-theme
+    paths:
+      - "projects/riya-creative-portfolio-theme/**"
+      - ".github/workflows/riya-creative-theme.yml"
+  pull_request:
+    paths:
+      - "projects/riya-creative-portfolio-theme/**"
+      - ".github/workflows/riya-creative-theme.yml"
+
+jobs:
+  syntax:
+    name: PHP, JavaScript and JSON syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: Lint PHP
+        run: |
+          find projects/riya-creative-portfolio-theme -type f -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JavaScript
+        run: node --check projects/riya-creative-portfolio-theme/assets/js/main.js
+
+      - name: Validate theme.json
+        run: php -r '$json = json_decode(file_get_contents("projects/riya-creative-portfolio-theme/theme.json"), true); if (json_last_error() !== JSON_ERROR_NONE) { fwrite(STDERR, json_last_error_msg()); exit(1); } echo "theme.json is valid JSON";'
